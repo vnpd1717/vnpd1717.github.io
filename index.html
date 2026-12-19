@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vnpd1717</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+nav {
+    background: #172554;
+    padding: 15px;
+    text-align: center;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover {
+    color: #93c5fd;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.app-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.app-icon {
+    font-size: 45px;
+}
+
+.app-card h3 {
+    margin-bottom: 8px;
+}
+
+.app-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+.download-btn.disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.empty {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 Vishu App Store</h1>
+    <p>Download Your Favorite Applications & IT Tools</p>
+</header>
+
+<nav>
+    <button onclick="filterCategory('All')">Home</button>
+    <button onclick="filterCategory('Windows')">Windows</button>
+    <button onclick="filterCategory('Android')">Android</button>
+    <button onclick="filterCategory('Tools')">IT Tools</button>
+</nav>
+
+<div class="container">
+
+    <h2>Explore Applications</h2>
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="🔍 Search applications..."
+        oninput="displayApps()"
+        aria-label="Search applications"
+    >
+
+    <div class="app-grid" id="appList"></div>
+
+    <p class="empty" id="emptyMessage" hidden>
+        No applications found.
+    </p>
+
+</div>
+
+<footer>
+    <p>© vnpd1717</p>
+    <p>Created by Vishwanath Prasad</p>
+</footer>
+
+<script>
+
+// ADD YOUR APPLICATIONS HERE
+// Replace the empty link with your own public download link.
+
+const applications = [
+
+    {
+        name: "Google Chrome",
+        category: "Windows",
+        description: "Web Browser for Windows",
+        icon: "🌐",
+        link: ""
+    },
+
+    {
+        name: "VLC Media Player",
+        category: "Windows",
+        description: "Video and Audio Player",
+        icon: "🎬",
+        link: ""
+    },
+
+    {
+        name: "AnyDesk",
+        category: "Tools",
+        description: "Remote Desktop Application",
+        icon: "💻",
+        link: ""
+    },
+
+    {
+        name: "Android Application",
+        category: "Android",
+        description: "Download Android APK",
+        icon: "📱",
+        link: ""
+    },
+
+    {
+        name: "IT Support Tools",
+        category: "Tools",
+        description: "Useful IT Support Utilities",
+        icon: "🛠️",
+        link: ""
+    },
+
+    {
+        name: "PDF Documents",
+        category: "Tools",
+        description: "Download Important Documents",
+        icon: "📄",
+        link: ""
+    }
+
+];
+
+let selectedCategory = "All";
+
+function filterCategory(category) {
+    selectedCategory = category;
+    displayApps();
+}
+
+function displayApps() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const appList = document.getElementById("appList");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    appList.innerHTML = "";
+
+    const filteredApps = applications
