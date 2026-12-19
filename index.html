@@ -255,4 +255,62 @@ function displayApps() {
 
     appList.innerHTML = "";
 
-    const filteredApps = applications
+    const filteredApps = applications.filter(app => {
+        const matchesCategory =
+            selectedCategory === "All" ||
+            app.category === selectedCategory;
+
+        const matchesSearch =
+            app.name.toLowerCase().includes(search) ||
+            app.description.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    filteredApps.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "app-card";
+
+        const icon = document.createElement("div");
+        icon.className = "app-icon";
+        icon.textContent = app.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = app.name;
+
+        const description = document.createElement("p");
+        description.textContent = app.description;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + app.category;
+
+        const button = document.createElement("a");
+        button.className = "download-btn";
+
+        if (app.link && /^https?:\/\//i.test(app.link)) {
+            button.href = app.link;
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+            button.textContent = "⬇ Download";
+        } else {
+            button.textContent = "Coming Soon";
+            button.classList.add("disabled");
+        }
+
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(category);
+        card.appendChild(button);
+
+        appList.appendChild(card);
+    });
+
+    emptyMessage.hidden = filteredApps.length > 0;
+}
+
+displayApps();
+
+</script>
+</body>
+</html>
