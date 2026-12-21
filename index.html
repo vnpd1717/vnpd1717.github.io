@@ -3,4 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishu App Store</title>
+<title>Vishu App Store | Download Apps & IT Tools</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+/* HEADER */
+header {
+    position: relative;
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    min-height: 245px;
+    padding: 45px 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* LEFT SIDE PHOTO */
+.hero-photo {
+    position: absolute;
+    left: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 165px;
+    height: 210px;
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    /* Soft faded edges */
+    -webkit-mask-image: radial-gradient(
+        ellipse,
+        black 55%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse,
+        black 55%,
+        transparent 100%
+    );
+}
+
+.header-content {
+    max-width: 800px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+header p {
+    margin-top: 18px;
+    font-size: 19px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #172554;
+    padding: 17px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #2563eb;
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.container h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 17px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    outline-color: #2563eb;
+}
+
+/* APPLICATION CARDS */
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 22px;
+}
+
+.app-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+}
+
+.app-card:hover {
+    transform: translateY(-4px);
+}
+
+.app-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.app-card h3 {
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.app-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+.download-btn.disabled {
+    background: #94a3b8;
+    cursor: default;
+}
+
+.empty {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+}
+
+/* FOOTER */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 600px) {
+
+    header {
+        min-height: 185px;
+        padding: 25px 15px 25px 110px;
+    }
+
+    .hero-photo {
+        width: 90px;
+        height: 125px;
+        left: 8px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    nav {
+        gap: 4px;
+        padding: 10px 5px;
+    }
+
+    nav button {
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .container h2 {
+        font-size: 23px;
+    }
+
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <img
+        src="vishu.jpg.jpeg"
+        alt="Vishu App Store"
+        class="hero-photo"
+    >
+
+    <div class="header-content">
+        <h1>🚀 Vishu App Store</h1>
+        <p>Download Your Favorite Applications & IT Tools</p>
+    </div>
+
+</header>
+
+<nav>
+    <button class="active" onclick="filterCategory('All', this)">
+        Home
+    </button>
+
+    <button onclick="filterCategory('Windows', this)">
+        Windows
+    </button>
+
+    <button onclick="filterCategory('Android', this)">
+        Android
+    </button>
+
+    <button onclick="filterCategory('Tools', this)">
+        IT Tools
+    </button>
+</nav>
+
+<main class="container">
+
+    <h2>Explore Applications</h2>
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="🔍 Search applications..."
+        aria-label="Search applications"
+        oninput="displayApps()"
+    >
+
+    <div class="app-grid" id="appList"></div>
+
+    <p class="empty" id="emptyMessage" hidden>
+        No applications found.
+    </p>
+
+</main>
+
+<footer>
+    <p>© Vishu App Store</p>
+    <p>Created by Vishwanath Prasad</p>
+</footer>
+
+<script>
+
+/*
+ ADD YOUR APPLICATIONS HERE
+
+ Upload your files to Google Drive.
+ Set access to "Anyone with the link".
+ Paste the sharing link below.
+*/
+
+const applications = [
+
+    {
+        name: "Printer Server 2",
+        category: "Windows",
+        description: "Printer Server Software",
+        icon: "🖨️",
+        link: ""
+    },
+
+    {
+        name: "Printer Server 1",
+        category: "Windows",
+        description: "Printer Server Software",
+        icon: "🖨️",
+        link: ""
+    },
+
+    {
+        name: "VLC Media Player",
+        category: "Windows",
+        description: "Video and Audio Player",
+        icon: "🎬",
+        link: ""
+    },
+
+    {
+        name: "Canon imageFORCE 1643",
+        category: "Tools",
+        description: "Driver for Network Printer 1643",
+        icon: "🖨️",
+        link: ""
+    },
+
+    {
+        name: "AnyDesk",
+        category: "Tools",
+        description: "Remote Desktop Application",
+        icon: "💻",
+        link: ""
+    },
+
+    {
+        name: "Android Application",
+        category: "Android",
+        description: "Download Android APK",
+        icon: "📱",
+        link: ""
+    }
+
+];
+
+let selectedCategory = "All";
+
+function filterCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll("nav button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    displayApps();
+}
+
+function displayApps() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const appList = document.getElementById("appList");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    appList.innerHTML = "";
+
+    const filteredApps = applications.filter(app => {
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            app.category === selectedCategory;
+
+        const matchesSearch =
+            app.name.toLowerCase().includes(search) ||
+            app.description.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    filteredApps.forEach(app => {
+
+        const card = document.createElement("div");
+        card.className = "app-card";
+
+        const icon = document.createElement("div");
+        icon.className = "app-icon";
+        icon.textContent = app.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = app.name;
+
+        const description = document.createElement("p");
+        description.textContent = app.description;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + app.category;
+
+        const button = document.createElement("a");
+        button.className = "download-btn";
+
+        if (app.link && /^https?:\/\//i.test(app.link)) {
+
+            button.href = app.link;
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+            button.textContent = "⬇ Download";
+
+        } else {
+
+            button.textContent = "Coming Soon";
+            button.classList.add("disabled");
+            button.removeAttribute("href");
+
+        }
+
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(category);
+        card.appendChild(button);
+
+        appList.appendChild(card);
+
+    });
+
+    emptyMessage.hidden = filteredApps.length > 0;
+}
+
+displayApps();
+
+</script>
+
+</body>
+</html>
