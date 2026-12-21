@@ -6,14 +6,41 @@
 <title>vnpd1717</title>
 
 <style>
-    .hero-photo {
-    width: 90%;
-    max-width: 700px;
-    height: auto;
+   .hero-photo {
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 12px;
     border: 3px solid white;
-    display: block;
-    margin: 0 auto 20px;
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header {
+    position: relative;
+    padding: 35px 190px;
+    min-height: 210px;
+}
+
+@media (max-width: 600px) {
+    .hero-photo {
+        width: 75px;
+        height: 95px;
+        left: 12px;
+    }
+
+    header {
+        padding: 30px 15px 30px 100px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
 }
 * {
     box-sizing: border-box;
