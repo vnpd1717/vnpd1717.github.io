@@ -7,41 +7,20 @@
 
 <style>
    .hero-photo {
-    width: 130px;
-    height: 160px;
+    width: 137px;
+    height: 168px;
     object-fit: cover;
     object-position: center;
-    border-radius: 12px;
-    border: 3px solid white;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     position: absolute;
     left: 40px;
     top: 50%;
     transform: translateY(-50%);
     margin: 0;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-header {
-    position: relative;
-    padding: 35px 190px;
-    min-height: 210px;
-}
-
-@media (max-width: 600px) {
-    .hero-photo {
-        width: 75px;
-        height: 95px;
-        left: 12px;
-    }
-
-    header {
-        padding: 30px 15px 30px 100px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-}
 * {
     box-sizing: border-box;
 }
@@ -171,6 +150,27 @@ footer {
 
     .container {
         padding: 15px;
+    }
+}
+   .hero-photo {
+    width: 137px;
+    height: 168px;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .hero-photo {
+        width: 79px;
+        height: 100px;
+        left: 12px;
     }
 }
 </style>
