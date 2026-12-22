@@ -6,6 +6,51 @@
 <title>Vishu App Store | Download Apps & IT Tools</title>
 
 <style>
+    .welcome-section {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 15px;
+    overflow: hidden;
+}
+
+.johar {
+    color: #ffd700;
+    font-size: 28px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.moving-text {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.moving-text span {
+    display: inline-block;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding-left: 100%;
+    animation: moveText 12s linear infinite;
+}
+
+@keyframes moveText {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moving-text span {
+        animation: none;
+        padding-left: 0;
+        white-space: normal;
+    }
+}
 * {
     box-sizing: border-box;
 }
@@ -259,6 +304,20 @@ footer p {
     >
 
     <div class="header-content">
+        <div class="header-content">
+
+    <div class="welcome-section">
+        <h2 class="johar">卐 ॥ जोहार ॥ 卐</h2>
+
+        <div class="moving-text">
+            <span>|| Welcome to the Small World of Vishwanath ||</span>
+        </div>
+    </div>
+
+    <h1>🚀 Vishu App Store</h1>
+    <p>Download Your Favorite Applications & IT Tools</p>
+
+</div>
         <h1>🚀 Vishu App Store</h1>
         <p>Download Your Favorite Applications & IT Tools</p>
     </div>
